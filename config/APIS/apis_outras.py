@@ -1,3 +1,5 @@
 APIS_OUTRAS = {
-     "github": "https://api.github.com/users/{}"
+    "github": {
+        "url": "https://api.github.com/users/{}"
+    }
 }
