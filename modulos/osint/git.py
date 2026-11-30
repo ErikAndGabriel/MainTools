@@ -12,7 +12,7 @@ class Git:
     self.timeout = timeout("api")
     
   def GitBusca(self):
-    if "git" in APIS_OUTRAS:
+    if "github" in APIS_OUTRAS:
       url = self.api_git["url"].format(self.git)
       try:
         resposta = requests.get(
