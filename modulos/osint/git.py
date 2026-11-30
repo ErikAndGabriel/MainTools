@@ -27,7 +27,7 @@ class Git:
         elif resposta.status_code == 404:
           print("servidor nao encontrado")
           return False
-        if self.api_git in FORMATADORES_OUTROS:
+        if "github" in FORMATADORES_OUTROS:
           clear()
           print(banner_execucao1)
           FORMATADORES_OUTROS[self.api_git](data)
