@@ -8,7 +8,7 @@ import requests
 class Git:
   def __init__(self, git):
     self.git = git
-    self.api_git = APIS_OUTRAS["git"]
+    self.api_git = APIS_OUTRAS["github"]
     self.timeout = timeout("api")
     
   def GitBusca(self):
