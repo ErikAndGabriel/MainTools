@@ -13,7 +13,7 @@ class Git:
     
   def GitBusca(self):
     if "git" in APIS_OUTRAS:
-      url = APIS_OUTRAS[self.api_git]["url"].format(self.git)
+      url = self.api_git["url"].format(self.git)
       try:
         resposta = requests.get(
           url, 
@@ -21,10 +21,13 @@ class Git:
         )
         if resposta.status_code == 200:
           data = resposta.json()
-        if resposta.status_code == 429:
+        elif resposta.status_code == 429:
           print("limite de request dessa api atingido")
           return False
-        elif self.api_git in FORMATADORES_OUTROS:
+        elif resposta.status_code == 404:
+          print("servidor nao encontrado")
+          return False
+        if self.api_git in FORMATADORES_OUTROS:
           clear()
           print(banner_execucao1)
           FORMATADORES_OUTROS[self.api_git](data)
