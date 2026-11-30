@@ -30,7 +30,7 @@ class Git:
         if "github" in FORMATADORES_OUTROS:
           clear()
           print(banner_execucao1)
-          FORMATADORES_OUTROS[self.api_git](data)
+          FORMATADORES_OUTROS["github"](data)
           return True  
         else:
           return "erro de conexão"
